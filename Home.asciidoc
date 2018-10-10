@@ -1,3 +1,16 @@
+Ubuntuに、新規ユーザを追加する
+http://www-creators.com/archives/241
+
+// 新規ユーザを追加するUbuntuコマンド
+$ sudo adduser USER_NAME
+
+// USER_NAMEさんを、sudoというグループに追加するUbuntuコマンド
+$ sudo gpasswd -a USER_NAME sudo
+
+// 同義
+$ sudo usermod -aG sudo USER_NAME
+
+
 
 Python 3のインストール
 
