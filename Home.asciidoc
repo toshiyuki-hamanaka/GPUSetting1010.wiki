@@ -1,0 +1,84 @@
+
+Python 3のインストール
+
+sudo apt-get install git 
+
+# Pythonのビルドに必要なライブラリをインストールする。
+sudo apt-get install build-essential libncursesw5-dev libgdbm-dev libc6-dev zlib1g-dev libsqlite3-dev tk-dev libssl-dev openssl libbz2-dev libreadline-dev
+
+git clone https://github.com/yyuu/pyenv.git ~/.pyenv
+echo 'export PYENV_ROOT="$HOME/.pyenv"' >> ~/.profile
+echo 'export PATH="$PYENV_ROOT/bin:$PATH"' >> ~/.profile
+echo 'eval "$(pyenv init -)"' >> ~/.profile
+source ~/.profile
+
+pyenv install anaconda3-5.2.0
+pyenv global anaconda3-5.2.0
+
+この後pythonと実行してpythonが入っている事の確認
+
+
+# version確認
+python -V
+
+
+# Check GPU
+lspci | grep -i nvidia
+# cuda
+wget https://developer.nvidia.com/compute/cuda/9.0/Prod/local_installers/cuda_9.0.176_384.81_linux-run
+sudo sh cuda_9.0.176_384.81_linux.run
+
+sudo apt-get update
+
+echo -e "\n# `date '+%Y/%m/%d'` H.Seshime" >> ~/.bashrc
+echo "## CUDA and cuDNN path" >> ~/.bashrc
+echo 'export PYENV_ROOT=""' >> ~/.bashrc
+echo 'export PATH=/usr/local/cuda-9.0/bin:${PATH}' >> ~/.bashrc
+echo 'export LD_LIBRARY_PATH=/usr/local/cuda-9.0/lib64:${LD_LIBRARY_PATH}' >> ~/.bashrc
+source ~/.bashrc
+
+# cuDNN ver7の場合
+https://developer.nvidia.com/rdp/cudnn-download
+からダウンロード
+
+tar xfvz ダウンロードファイル
+sudo cp cuda/include/cudnn.h /usr/local/cuda-9.0/include/
+sudo cp cuda/lib64/libcudnn* /usr/local/cuda-9.0/lib64/
+sudo chmod a+r /usr/local/cuda-9.0/lib64/libcudnn*
+
+
+上が上手くいければ
+pip install tensorflow-gpu
+
+R編
+
+sudo apt-key adv --keyserver keyserver.ubuntu.com --recv-keys E298A3A825C0D65DFD57CBB651716619E084DAB9
+
+sudo add-apt-repository 'deb [arch=amd64,i386] https://cran.rstudio.com/bin/linux/ubuntu xenial/'
+
+sudo apt-get update
+
+sudo apt-get install r-base
+
+Rstudio編
+
+wget https://download1.rstudio.org/rstudio-xenial-1.1.453-amd64.deb
+sudo gdebi rstudio-1.1.453-amd64.deb
+
+
+RとうってみてError: was not found gotoblasが出た場合
+
+sudo apt-get remove libopenblas-baseにて古いのを削除
+
+私の場合は1番目の
+/usr/lib/atlas-base/atlas/libblas.so.3 を選択
+
+sudo chmod 777 /usr/lib/atlas-base/atlas/libblas.so.3
+
+で起動しました。
+
+
+ps -aux  | grep sshにてssh-agentが動いているか確認
+動いているのならば接続できます。
+初期で動いていました。
+
